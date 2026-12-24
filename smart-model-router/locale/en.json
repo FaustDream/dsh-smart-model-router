@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Smart model router",
+    "description": "Picks cheaper models by scenario: screenshots to low-cost vision, large docs summarized by a cheap model, subagents on economy, DeepSeek switches by peak/off-peak. Pure opt-in: only active when you pick Smart in the model menu. Configure at Settings → Smart model router (or Plugins → this plugin → Config); usage, feedback and model health are on this plugin's detail page."
+  }
+}

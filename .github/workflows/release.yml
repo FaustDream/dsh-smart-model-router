@@ -1,0 +1,114 @@
+name: Release plugin and update the Discover index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'smart-model-router/**'
+      - 'scripts/**'
+      - 'compat.json'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PACKAGE_DIR: smart-model-router
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dev dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Check DSH compatibility declaration
+        run: node scripts/check-compat.mjs
+
+      - name: Read version and check existing tag
+        id: meta
+        run: |
+          VERSION=$(node -p "require('./$PACKAGE_DIR/package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "released=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run tests
+        if: steps.meta.outputs.released == 'false'
+        working-directory: ${{ env.PACKAGE_DIR }}
+        env:
+          DSH_PROFILE_DIR: ${{ github.workspace }}
+        run: |
+          node --check index.js
+          node --check client.js
+          node test-pure.mjs
+          node scenario-tests.mjs
+          node smoke-client.mjs
+          node stress-tests.mjs 40 20261224
+
+      - name: Verify manifest
+        if: steps.meta.outputs.released == 'false'
+        run: |
+          node -e "
+          const fs = require('node:fs');
+          const p = JSON.parse(fs.readFileSync('$PACKAGE_DIR/package.json', 'utf8'));
+          if (p.private) throw new Error('package must not be private');
+          if (!p.dsh || !p.dsh.bundle || !p.dsh.bundle.patch) throw new Error('missing dsh.bundle.patch');
+          if (typeof p.engines?.dsh !== 'string' || !p.engines.dsh.trim()) throw new Error('missing engines.dsh');
+          for (const f of ['index.js','client.js','cordis.patch.yml','locale/en.json','locale/zh.json','icon.svg','README.md']) {
+            if (!fs.existsSync('$PACKAGE_DIR/' + f)) throw new Error('missing required file: ' + f);
+          }
+          "
+
+      - name: Pack release tarball
+        if: steps.meta.outputs.released == 'false'
+        working-directory: ${{ env.PACKAGE_DIR }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          npm pack --pack-destination "$GITHUB_WORKSPACE/dist"
+          VERSION="${{ steps.meta.outputs.version }}"
+          cp "$GITHUB_WORKSPACE/dist/dsh-smart-model-router-$VERSION.tgz" "$GITHUB_WORKSPACE/dist/dsh-smart-model-router.tgz"
+          ls -lh "$GITHUB_WORKSPACE/dist"
+
+      - name: Create GitHub Release with tarball
+        if: steps.meta.outputs.released == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ steps.meta.outputs.version }}"
+          gh release create "v$VERSION" \
+            "dist/dsh-smart-model-router-$VERSION.tgz" \
+            "dist/dsh-smart-model-router.tgz" \
+            --title "dsh-smart-model-router $VERSION" \
+            --generate-notes
+
+      - name: Update Discover market index
+        if: steps.meta.outputs.released == 'false'
+        run: node scripts/update-index.mjs
+
+      - name: Commit updated Discover market index
+        if: steps.meta.outputs.released == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/index.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: publish dsh-smart-model-router ${{ steps.meta.outputs.version }} [skip ci]"
+            git push
+          fi

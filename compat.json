@@ -1,0 +1,6 @@
+{
+  "$comment": "DSH 版本兼容矩阵。range 必须与 smart-model-router/package.json 的 engines.dsh 完全一致；verified 是通过检查的版本；excluded 是必须被 range 拒绝的样本。改动前先读 COMPATIBILITY.md。",
+  "range": ">=0.3.0-rc.3 <0.4.0-0",
+  "verified": ["0.3.0-rc.3", "0.3.0-rc.4", "0.3.0-rc.5"],
+  "excluded": ["0.3.0-rc.2", "0.4.0-alpha.1"]
+}

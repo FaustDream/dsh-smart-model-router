@@ -1,0 +1,37 @@
+name: DSH release watch
+
+on:
+  schedule:
+    - cron: '17 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+
+      - name: Look for newer @deepseek-ai/dsh versions
+        id: watch
+        run: node scripts/watch-dsh-release.mjs
+
+      - name: Open an issue when a newer DSH exists
+        if: steps.watch.outputs.has_new == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="DSH 新版本待兼容验证: ${{ steps.watch.outputs.new_versions }}"
+          COUNT=$(gh issue list --state open --search "$TITLE in:title" --json number -q 'length')
+          if [ "$COUNT" = "0" ]; then
+            gh issue create --title "$TITLE" --body "npm 上出现了比 compat.json 已验证版本更新的 @deepseek-ai/dsh: ${{ steps.watch.outputs.new_versions }}。按 COMPATIBILITY.md 的「兼容新 DSH 版本的流程」验证；通过后更新 compat.json / engines.dsh 并发布。"
+          else
+            echo "已有同名 issue，跳过"
+          fi

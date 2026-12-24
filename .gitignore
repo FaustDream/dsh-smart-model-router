@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+dist/
+
+# 本地临时分析文件（不进发布仓库）
+.dsh-browser/
+_*
+console.*

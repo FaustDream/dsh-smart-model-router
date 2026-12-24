@@ -1,0 +1,43 @@
+# 默认路由模型配置：全部为火山方舟（hsyq）模型；主模型必配，备用池每个有其一即可（不需要全部都有）。
+- insert:
+    - id: smart-model-router
+      name: 'dsh-smart-model-router'
+      config:
+        mode: route
+        provider: hsyq
+        candidateModels:
+          - deepseek-v4-1-flash-261214
+          - deepseek-v4-1-flash-economy-261214
+          - glm-5-3-flash-260828
+          - doubao-seed-2-1-lite-260915
+          - doubao-seed-2-0-lite-260428
+          - doubao-seed-2-0-mini-260428
+        primaryOffPeak: deepseek-v4-1-flash-261214
+        primaryPeak: deepseek-v4-1-flash-economy-261214
+        subagentModels:
+          - deepseek-v4-1-flash-economy-261214
+          - deepseek-v4-1-flash-261214
+        visionModels:
+          - doubao-seed-2-0-mini-260428
+          - doubao-seed-2-1-lite-260915
+          - glm-5-3-flash-260828
+        readerModels:
+          - doubao-seed-2-0-mini-260428
+          - deepseek-v4-1-flash-economy-261214
+        reasoningLevel: medium
+        visionRouting: true
+        maxVisionInputTokens: 50000
+        maxVisionCallsPerSession: 20
+        visionMaxConsecutiveFailures: 2
+        visionRequireLastImage: true
+        enableSmartReadTool: true
+        smartReadMaxChars: 60000
+        smartReadMaxOutputTokens: 2000
+        pinSubagents: true
+        onlyNewSessions: true
+        maxCostPerSession: 5
+        maxCostGlobal: 50
+        selftestMaxTokens: 256
+        maxRecords: 500
+        recordFile: ''
+        observer: true
