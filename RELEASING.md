@@ -1,6 +1,8 @@
 # 上架、发布与更新
 
 > 目标：**以后只改 `smart-model-router/` 的代码**。改完 bump 版本 → commit → push，其余（测试、GitHub Release、Discover 索引、dshmarket 可见的新版本）全自动。
+>
+> 全中文操作技能见 `.dsh/skills/dsh-smart-model-router-release/SKILL.md`（技能名 `dsh-smart-model-router-release`），在本工作区调用技能即可获得完整流程与规范。
 
 ## 1. 一次性上架（已由本仓库的配置与 PR 完成）
 
