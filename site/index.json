@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "title": {
+    "en": "FaustDream DSH plugins",
+    "zh": "FaustDream 的 DSH 插件"
+  },
+  "description": {
+    "en": "DSH bundles maintained by FaustDream, installable from Discover.",
+    "zh": "FaustDream 维护的 DSH 插件合集，可在「发现 / Discover」中直接安装。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-smart-model-router",
+      "versions": [
+        {
+          "version": "1.4.0",
+          "publishTimestamp": 1798113037,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/FaustDream/dsh-smart-model-router",
+            "commit": "6b57d3eb8567b2ce91b57293110115098e21fa47",
+            "path": "smart-model-router"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3 <0.4.0-0"
+          }
+        }
+      ],
+      "title": {
+        "en": "Smart model router",
+        "zh": "智能模型路由"
+      },
+      "description": {
+        "en": "Picks cheaper models by scenario: screenshots to low-cost vision, large docs summarized by a cheap model, subagents on economy, DeepSeek switches by peak/off-peak. Pure opt-in: only active when you pick Smart in the model menu. Configure at Settings → Smart model router (or Plugins → this plugin → Config); usage, feedback and model health are on this plugin's detail page.",
+        "zh": "按场景自动选便宜模型：截图识别走低价视觉模型、长文档经便宜模型摘要、子智能体用经济模型、DeepSeek 按高峰/空闲切换。纯 opt-in：在模型菜单点「智能选择」才生效，否则完全不干预。配置主入口在 设置→智能模型路由（次入口 Plugins→本插件→配置）；用量、纠偏反馈与模型健康度见本插件详情页。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2IiBhcmlhLWhpZGRlbj0idHJ1ZSI+CiAgPHBhdGggZD0iTTcgMTBoOC41YzQuMiAwIDUuNiAzLjIgNS42IDYuNFYxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0I2QkQ2IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTcgMjZoOC41YzQuMiAwIDUuNi0zLjIgNS42LTYuNFYxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN0E1NkM4IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTIxLjEgMThsNS40LTQuMk0yMS4xIDE4bDUuNCA0LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNCNkJENiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjciIGN5PSIxMCIgcj0iMi42IiBmaWxsPSIjM0I2QkQ2Ii8+CiAgPGNpcmNsZSBjeD0iNyIgY3k9IjI2IiByPSIyLjYiIGZpbGw9IiM3QTU2QzgiLz4KICA8Y2lyY2xlIGN4PSIyOCIgY3k9IjE4IiByPSIyLjkiIGZpbGw9IiMzQjZCRDYiLz4KPC9zdmc+Cg==",
+      "author": "FaustDream",
+      "homepage": "https://github.com/FaustDream/dsh-smart-model-router#readme",
+      "repository": {
+        "url": "https://github.com/FaustDream/dsh-smart-model-router",
+        "directory": "smart-model-router"
+      }
+    }
+  ]
+}
