@@ -9,9 +9,10 @@
 ### A. dshmarket 社区市场（12,000+ 插件的那一个）
 
 `dshmarket` 自己的插件列表来自精选列表仓库 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)，
-不来自 dshmarket 自己的仓库。上架就是在那个仓库提一个 **只加一个文件** 的 PR：
+不来自 dshmarket 自己的仓库。上架就是在那个仓库提一个 **只加一个文件** 的 PR。
 
-`data/plugins/FaustDream__dsh-smart-model-router.yml`
+- 已提交：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/26191>
+- PR 文件：`data/plugins/FaustDream__dsh-smart-model-router.yml`
 
 ```yaml
 url: https://github.com/FaustDream/dsh-smart-model-router
