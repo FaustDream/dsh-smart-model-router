@@ -14,11 +14,11 @@
       "versions": [
         {
           "version": "1.4.0",
-          "publishTimestamp": 1798113037,
+          "publishTimestamp": 1798113108,
           "source": {
             "type": "git",
             "url": "https://github.com/FaustDream/dsh-smart-model-router",
-            "commit": "6b57d3eb8567b2ce91b57293110115098e21fa47",
+            "commit": "2b28c02402baebcc404a5f833e9dc852ee39a7e2",
             "path": "smart-model-router"
           },
           "engines": {
