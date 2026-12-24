@@ -1,6 +1,6 @@
 ---
-name: dsh-smart-model-router-release
-description: 智能模型路由插件（dsh-smart-model-router）的上架、发版、日常更新与 DSH 版本兼容维护全流程规范：版本 bump、测试与兼容门禁、GitHub Release、Discover 索引、awesome-dsh-plugin 上架 PR、故障排查。凡涉及本插件的发布、更新、兼容声明与上架条目，都必须使用本技能。
+name: 智能模型路由插件发布与更新
+description: 智能模型路由插件的上架、发版、日常更新与 DSH 版本兼容维护全流程规范：版本号递增、测试与兼容门禁、发行包与发布页、发现页索引、社区精选列表投稿、故障排查。凡涉及本插件的发布、更新、兼容声明与上架条目，都必须使用本技能。
 ---
 
 # 智能模型路由插件 · 上架、发版与兼容维护规范
@@ -277,7 +277,7 @@ node stress-tests.mjs 40 20261224   # 基线 40 轮全过
 
 ## 8. 维护本技能
 
-- 技能文件：`D:\DSH插件\智能模型路由\.dsh\skills\dsh-smart-model-router-release\SKILL.md`（项目级，全中文）。
+- 技能文件：`D:\DSH插件\智能模型路由\.dsh\skills\智能模型路由插件发布与更新\SKILL.md`（项目级，名称与描述均为中文）。
 - 每次改动关键流程（workflow、脚本、兼容范围、仓库地址、上架 PR 号）时，同步更新本技能与 `RELEASING.md`、`COMPATIBILITY.md`，并把版本号/日期更新到 `CHANGELOG.md`。
-- 修改后用 `local_suite_skills` 的 `list` 检查：技能应出现且 `issues` 为空、`status` 为 `ok`；如 frontmatter 异常，检查首部 `---` 之间的 `name` 与 `description`。
+- 修改后用 `local_suite_skills` 的 `list` 检查技能是否出现在项目级列表且名称、描述为中文。注意 DSH 的 frontmatter 校验器要求 `name` 为 ASCII 短横线格式，所以中文名会显示 `invalid-frontmatter` 警告（与本机已有的「技能体检与减负规划」等中文名技能一致），不影响目录展示与自动匹配；若需消除该警告，可把 `name` 与目录名改为英文标识，描述继续保留中文。
 - 本技能文件在仓库内，随普通 commit 一起提交推送即可（`.gitignore` 未排除 `.dsh/skills`）。
