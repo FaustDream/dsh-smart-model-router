@@ -4,14 +4,13 @@
 // 只读、不改任何文件。
 import fs from 'node:fs'
 import path from 'node:path'
-import { execFileSync } from 'node:child_process'
+import { execSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import semver from 'semver'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const matrix = JSON.parse(fs.readFileSync(path.join(root, 'compat.json'), 'utf8'))
-const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm'
-const raw = execFileSync(npmCmd, ['view', '@deepseek-ai/dsh', 'versions', '--json'], { encoding: 'utf8' })
+const raw = execSync('npm view @deepseek-ai/dsh versions --json', { encoding: 'utf8' })
 const versions = JSON.parse(raw)
 const list = Array.isArray(versions) ? versions : [versions]
 
