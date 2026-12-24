@@ -3,7 +3,8 @@ node_modules/
 *.log
 dist/
 
-# 本地临时分析文件（不进发布仓库）
+# 本地临时分析文件与本地技能（不进发布仓库）
 .dsh-browser/
+.dsh/skills/
 _*
 console.*
