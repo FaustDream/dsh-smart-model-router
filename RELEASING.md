@@ -36,14 +36,14 @@ Discover 用**统一共享索引**（只配这一个源，含 `dsh-local-suite`�
 **插件 → 发现 → 索引源 → 添加索引源** 填：
 
 ```
-https://cdn.jsdelivr.net/gh/FaustDream/dsh-local-plugins@main/site/index.json
+https://cdn.jsdelivr.net/gh/FaustDream/dsh-plugin-library@main/index.json
 ```
 
-该索引文件位于 `FaustDream/dsh-local-plugins` 的 `site/index.json`（format 1），其中每个版本带 `engines.dsh`，
+该索引文件位于 `FaustDream/dsh-plugin-library` 的 `index.json`（format 1），其中每个版本带 `engines.dsh`，
 `source.type: git` 的 `commit` 固定到发版 commit；外部仓库插件由该仓库的 `index-sources.json` +
-`scripts/sync-external-index.mjs` 每 20 分钟自动同步（发版后也可本地执行
-`gh workflow run sync-index.yml -R FaustDream/dsh-local-plugins` 立即同步）。本仓库不再维护自己的 `site/index.json`。
-（同一索引文件的直连地址 `https://raw.githubusercontent.com/FaustDream/dsh-local-plugins/main/site/index.json` 仅作同一文件的网络备用。）
+`scripts/sync-index.mjs` 每 20 分钟自动同步（发版后也可本地执行
+`gh workflow run sync-index.yml -R FaustDream/dsh-plugin-library` 立即同步）。本仓库不再维护自己的 `site/index.json`。
+（同一索引文件的直连地址 `https://raw.githubusercontent.com/FaustDream/dsh-plugin-library/main/index.json` 仅作同一文件的网络备用。）
 
 ### C. GitHub Release tarball（所有市场也用它）
 
@@ -76,7 +76,7 @@ git push
 2. `node --check`、`test-pure.mjs`(148)、`scenario-tests.mjs`(385)、`smoke-client.mjs`(30)、`stress-tests.mjs 40` — 任一失败就不发版
 3. 校验清单：`private` 必须已移除、`dsh.bundle.patch`、`engines.dsh`、必需文件都在
 4. `npm pack` → GitHub Release `v<version>`（带 `dsh-smart-model-router-<version>.tgz` 和一个固定名 `dsh-smart-model-router.tgz`）
-5. 共享索引同步：本仓库不再写 `site/index.json`；`FaustDream/dsh-local-plugins` 的 `sync-index.yml` 会自动同步（本地 `gh workflow run sync-index.yml -R FaustDream/dsh-local-plugins` 可立即触发）
+5. 共享索引同步：本仓库不再写 `site/index.json`；`FaustDream/dsh-plugin-library` 的 `sync-index.yml` 会自动同步（本地 `gh workflow run sync-index.yml -R FaustDream/dsh-plugin-library` 可立即触发）
 6. 同版本已存在 tag（说明版本没改）则整个发布跳过，只跑兼容门禁
 
 检查结果：
@@ -87,7 +87,7 @@ gh release view v1.4.1 -R FaustDream/dsh-smart-model-router
 ```
 
 旧版本 DSH 用户仍可装旧版（索引保留所有历史版本）。dshmarket 的「更新」按钮会看到新 commit / 新 tarball。
-**不需要**手动改索引文件，也**不需要**再给 awesome-dsh-plugin 提 PR；发版后顺手执行 `gh workflow run sync-index.yml -R FaustDream/dsh-local-plugins` 让 Discover 立即可见新版本。
+**不需要**手动改索引文件，也**不需要**再给 awesome-dsh-plugin 提 PR；发版后顺手执行 `gh workflow run sync-index.yml -R FaustDream/dsh-plugin-library` 让 Discover 立即可见新版本。
 
 ## 3. 兼容（细节见 COMPATIBILITY.md）
 

@@ -101,5 +101,5 @@ jobs:
       - name: Note the shared Discover index
         if: steps.meta.outputs.released == 'false'
         run: |
-          echo "Discover index is shared: https://cdn.jsdelivr.net/gh/FaustDream/dsh-local-plugins@main/site/index.json"
-          echo "Trigger immediate sync: gh workflow run sync-index.yml -R FaustDream/dsh-local-plugins"
+          echo "Discover index is shared: https://cdn.jsdelivr.net/gh/FaustDream/dsh-plugin-library@main/index.json"
+          echo "Trigger immediate sync: gh workflow run sync-index.yml -R FaustDream/dsh-plugin-library"

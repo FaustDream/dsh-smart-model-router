@@ -7,7 +7,7 @@
 1. 需要 DSH `>=0.3.0-rc.3 <0.4.0-0`（已验证 0.3.0-rc.3 ~ 0.3.0-rc.5，见 `COMPATIBILITY.md`），且 PATH 中有 `pnpm`。
 2. 在 DSH 打开**插件 → 添加插件**，任选一种来源：
    - **dshmarket 插件市场**：搜索「智能模型路由」或 `dsh-smart-model-router`，点安装（收录后）；
-   - **发现 → 索引源**：添加统一索引源 `https://cdn.jsdelivr.net/gh/FaustDream/dsh-local-plugins@main/site/index.json`，搜索后安装；
+   - **发现 → 索引源**：添加统一索引源 `https://cdn.jsdelivr.net/gh/FaustDream/dsh-plugin-library@main/index.json`，搜索后安装；
    - **压缩包**：选 `dsh-smart-model-router-1.4.0.tgz`，或 `https://github.com/FaustDream/dsh-smart-model-router/releases/latest/download/dsh-smart-model-router.tgz`；
    - **本地目录**：解压出 `smart-model-router` 文件夹后选中它；
    - **GitHub**：填 Git 地址 `https://github.com/FaustDream/dsh-smart-model-router.git`。

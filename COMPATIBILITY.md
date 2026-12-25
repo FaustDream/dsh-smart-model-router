@@ -44,7 +44,7 @@ node scripts/check-compat.mjs --runtime 0.3.0-rc.5   # 再断言当前运行版�
    `node --check index.js && node test-pure.mjs && node scenario-tests.mjs && node smoke-client.mjs && node stress-tests.mjs 40`
    `DSH_PROFILE_DIR` 指向有 `@deepseek-ai/schemastery` 的目录（仓库根 `npm ci` 后就是）。
 3. 通过后改 `compat.json`：把版本加进 `verified`（必要时改 `range` 的上下界），保证 与 `smart-model-router/package.json` 的 `engines.dsh` 完全一致。
-4. `node scripts/bump-version.mjs patch` → commit → push。共享索引（`FaustDream/dsh-local-plugins` 的 `site/index.json`）同步脚本会从 package.json 自动带出 `engines.dsh`；本地可运行 `gh workflow run sync-index.yml -R FaustDream/dsh-local-plugins` 立即同步。
+4. `node scripts/bump-version.mjs patch` → commit → push。共享索引（`FaustDream/dsh-plugin-library` 的 `index.json`）同步脚本会从 package.json 自动带出 `engines.dsh`；本地可运行 `gh workflow run sync-index.yml -R FaustDream/dsh-plugin-library` 立即同步。
 5. 若要**收窄**或**放宽**范围，必须走同一遍第 1-2 步；不要只改范围不验证。同一天范围内的 DSH 版本升级（如 rc.4→rc.5）本身无破坏，按 `docs/upgrade-guide/README.md` 为准。
 
 ## 常被忽略的两条（来自 DSH `dsh-doc` 的 `dsh-version.md`）
