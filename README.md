@@ -15,8 +15,8 @@ DeepSeek Harness（DSH）的智能模型路由插件：按场景自动把便宜�
 ## 安装
 
 - **dshmarket 插件市场**：搜索 `dsh-smart-model-router` / 「智能模型路由」，点安装。
-- **DSH 内建「发现」索引源**：插件 → 发现 → 索引源 →
-  `https://cdn.jsdelivr.net/gh/FaustDream/dsh-smart-model-router@main/site/index.json`
+- **DSH 内建「发现」统一索引源**：插件 → 发现 → 索引源 →
+  `https://cdn.jsdelivr.net/gh/FaustDream/dsh-local-plugins@main/site/index.json`
 - **GitHub Release 压缩包**：
   `https://github.com/FaustDream/dsh-smart-model-router/releases/latest/download/dsh-smart-model-router.tgz`
 - **Git**：`dsh plugin --profile <profile> add github:FaustDream/dsh-smart-model-router`
@@ -26,5 +26,5 @@ DeepSeek Harness（DSH）的智能模型路由插件：按场景自动把便宜�
 ## 发布与更新
 
 改代码 → `node scripts/bump-version.mjs patch|minor|major` → commit → push `main`。
-GitHub Actions 自动测试、建 GitHub Release（含 tarball）、更新 `site/index.json`。
+GitHub Actions 自动测试、建 GitHub Release（含 tarball）；Discover 索引统一由 `FaustDream/dsh-local-plugins` 的 `site/index.json` 维护与自动同步。
 详见 [RELEASING.md](RELEASING.md)。兼容声明与矩阵见 [COMPATIBILITY.md](COMPATIBILITY.md) 与 [compat.json](compat.json)。

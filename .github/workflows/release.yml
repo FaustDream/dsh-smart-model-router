@@ -98,17 +98,8 @@ jobs:
             --title "dsh-smart-model-router $VERSION" \
             --generate-notes
 
-      - name: Update Discover market index
-        if: steps.meta.outputs.released == 'false'
-        run: node scripts/update-index.mjs
-
-      - name: Commit updated Discover market index
+      - name: Note the shared Discover index
         if: steps.meta.outputs.released == 'false'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/index.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: publish dsh-smart-model-router ${{ steps.meta.outputs.version }} [skip ci]"
-            git push
-          fi
+          echo "Discover index is shared: https://cdn.jsdelivr.net/gh/FaustDream/dsh-local-plugins@main/site/index.json"
+          echo "Trigger immediate sync: gh workflow run sync-index.yml -R FaustDream/dsh-local-plugins"
